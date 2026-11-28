@@ -1,0 +1,8 @@
+# Ignore large audio datasets and trained model weights
+data/*
+!data/.gitkeep
+models/*.mat
+!models/.gitkeep
+
+# Ignore MATLAB autosave files
+*.asv
