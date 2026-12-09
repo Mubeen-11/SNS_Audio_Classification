@@ -40,7 +40,7 @@ function [f0, voiced] = pitchACF(fr, fs, fmin, fmax)
     tau = lo + idx - 1;
 
     % 4. Voicing decision and lag-to-frequency conversion
-    voiced = (pk > 0.30) && isfinite(pk);
+    voiced = (pk > 0.30) && isfinite(pk) && (max(abs(fr)) > 1e-3);
     if voiced
         f0 = fs / tau;
     else
